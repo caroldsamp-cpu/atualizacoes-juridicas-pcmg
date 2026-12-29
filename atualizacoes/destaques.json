@@ -1,0 +1,53 @@
+{
+  "stf-44460132": {
+    "sha256": "a182ba24f0eede38aec7efcd836c576f45df46471adba9def1a815e98221c8aa",
+    "titulo": "Crimes patrimoniais entre familiares",
+    "texto": "O STF afastou a isenção de pena do art. 181 e a exigência de representação do art. 182 do Código Penal. A decisão vale a partir de 18/11/2026, com ressalvas.",
+    "detalhes": [
+      [
+        "Entendimento",
+        "Não recepção do art. 181 e, por arrastamento, do art. 182. Os efeitos são prospectivos (ex nunc), desde o julgamento."
+      ],
+      [
+        "Ressalva",
+        "O STF resguardou as ações penais com trânsito em julgado e as ações em curso propostas com base no art. 183, I, do CP em conjunto com os arts. 5º e 7º da Lei Maria da Penha."
+      ]
+    ],
+    "fonte": "https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADPF&numeroProcesso=1185"
+  },
+  "oficial-c1d193646effa7e9c42c": {
+    "sha256": "e316b1a535355ce994341873d423d23afa655e6c23af3f939ce634e85d095cca",
+    "titulo": "Tráfico de drogas e dosimetria da pena",
+    "texto": "Natureza e quantidade da droga devem ser avaliadas em conjunto. É vedado usá-las ao mesmo tempo para aumentar a pena-base e para graduar a redução por tráfico privilegiado.",
+    "detalhes": [
+      [
+        "Dosimetria",
+        "A preferência é pela terceira fase, para definir a fração de redução. Se o redutor não incidir, esses elementos podem elevar a pena-base na primeira fase."
+      ],
+      [
+        "Distinção",
+        "O STJ distingue graduar a redução de afastar o redutor. Usar os mesmos elementos como indício de dedicação criminosa ou vínculo com organização para afastá-lo não configura, por si só, dupla valoração."
+      ]
+    ]
+  },
+  "oficial-1ab1690cde4697d34994": {
+    "sha256": "3c216dbd626e12b763a1f07f5eecb41dee1dffa62b0bbe7a7e790651f32b3d42",
+    "texto": "Na parte sobre segurança pública, a emenda altera o art. 144 e acrescenta os arts. 144-A e 144-B à Constituição."
+  },
+  "oficial-3f0a271f04a3886e1215": {
+    "sha256": "5b44aec332869dabf2e80e7aa4e87f9514a07520f212ba9638fb08ccbb9df49d",
+    "texto": "A lei autoriza uma campanha de primeiros socorros e altera o ECA para prever ações educativas de prevenção de acidentes na primeira infância."
+  },
+  "inf-stf-c4144db33b7727be3904": {
+    "sha256": "0250546394129527d7ceb256d5a02dbbd42039a60ac04b90664f0b353c18ef58",
+    "texto": "O art. 319 do Código Penal também se aplica a magistrados e membros do Ministério Público. A independência funcional não exclui a responsabilidade por prevaricação."
+  },
+  "inf-stf-b02b5fcd57202f8cb6a9": {
+    "sha256": "482aea8168e3581516970745466e21c1e658a895cac3cb6623f0d80b78c3a5f8",
+    "texto": "O STF considerou constitucional exigir dos guardas municipais requisitos específicos para o porte de arma, distintos dos aplicáveis às polícias e às Forças Armadas."
+  },
+  "inf-stf-896e98ac3d6ee879bff2": {
+    "sha256": "c929107c18c1dc591f6cc329bd6868ce601069c1074153533b26092657cdb845",
+    "texto": "Permanece o dever de ressarcir o erário. As condenações por improbidade culposa com trânsito em julgado até 25/10/2021 mantêm todos os efeitos, inclusive as sanções."
+  }
+}

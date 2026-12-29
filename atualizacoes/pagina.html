@@ -25,11 +25,14 @@
     <label>Ordenar por<select id="order"><option value="priority">Prioridade PCMG</option><option value="desc">Mais recentes</option><option value="asc">Mais antigas</option></select></label>
   </div>
   <div class="line"><button id="must" aria-pressed="false" aria-controls="feed">Só essenciais</button><span role="status" id="count"></span><button id="reset" hidden>Limpar filtros</button><button id="all">Marcar lista como vista</button></div>
-  <details id="criteria"><summary>Como definimos a prioridade?</summary>
-    <p><b>Essencial</b> · Leia primeiro. O tema aparece em pelo menos um terço das provas de delegado do acervo e em metade ou mais das provas da PCMG ou da FGV.</p>
-    <p><b>Ler em seguida</b> · Outros assuntos do edital, inclusive os que ainda não têm contagem específica. <b>Complementar</b> · Deixe para quando tiver tempo, como no caso de uma lei de outro estado.</p>
-    <p>Contamos provas com pelo menos uma questão classificada no tema ou na lei. Isso não indica que a atualização específica já caiu ou que será cobrada. Marcar como vista mantém a prioridade.</p>
-    <p>Acervo TEC de delegado · {{inicio}}–{{fim}} · {{questoes}} questões, {{sem_assunto}} sem assunto classificado. Das {{geral}} provas, {{pcmg}} são da PCMG e {{fgv}} da FGV. A <a href="https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-substitutocns101-tipo-1.pdf" target="_blank" rel="noopener noreferrer">PCMG 2025 ↗</a> entra nos dois grupos e conta uma vez no total. O acervo pode ter provas incompletas.</p>
+  <details id="criteria"><summary>Legenda de prioridades</summary>
+    <div class="legend">
+      <b class="badge rank-1">Essencial</b><span>Mínimo de <strong>{{min_geral}}/{{geral}}</strong> provas no geral e, além disso, <strong>{{min_pcmg}}/{{pcmg}} na PCMG</strong> ou <strong>{{min_fgv}}/{{fgv}} na FGV</strong>.</span>
+      <b class="badge rank-2">Prioridade média</b><span>Outros temas do edital, inclusive os sem contagem própria.</span>
+      <b class="badge rank-3">Complementar</b><span>Leitura opcional, como uma regra específica de outro estado.</span>
+    </div>
+    <p>Contamos provas com o tema, sem somar os grupos. A frequência não prevê a cobrança da atualização.</p>
+    <small>TEC · {{inicio}}–{{fim}} · {{questoes}} questões, {{sem_assunto}} sem assunto classificado.</small>
   </details>
   <small id="storage" hidden>O navegador não permite salvar. As marcações valem só nesta página aberta.</small>
   <noscript>Ative o JavaScript para ler a seleção e usar os filtros.</noscript>

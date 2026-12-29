@@ -125,6 +125,7 @@ EXEMPLOS_PCMG = {
     "Inquérito policial": [(46, 13)],
 }
 HISTORICO = json.loads((BASE / "incidencia.json").read_text(encoding="utf-8"))
+DESTAQUES = json.loads((BASE / "destaques.json").read_text(encoding="utf-8"))
 POR_ITEM = {
     "6.23.7": "Lei Maria da Penha",
     "6.23.8": "Lei de Drogas",
@@ -135,15 +136,18 @@ POR_ITEM = {
 }
 
 
+def minimos(provas):
+    return {k: (provas[k] + d - 1) // d for k, d in (("geral", 3), ("pcmg", 2), ("fgv", 2))}
+
+
 def recorrente(casos, provas):
     """Cortes editoriais de presença, sem somar grupos que se sobrepõem."""
     exigir(
         all(0 <= casos[k] <= provas[k] and provas[k] > 0 for k in ("geral", "fgv", "pcmg")),
         "Contagem de provas inválida",
     )
-    return 3 * casos["geral"] >= provas["geral"] and any(
-        2 * casos[k] >= provas[k] for k in ("pcmg", "fgv")
-    )
+    corte = minimos(provas)
+    return casos["geral"] >= corte["geral"] and any(casos[k] >= corte[k] for k in ("pcmg", "fgv"))
 
 
 def prioridade(i):
@@ -178,8 +182,25 @@ def prioridade(i):
     )
 
 
+def para_leitura(i):
+    # Descartar a síntese da edição herdada. A versão atual precisa coincidir com a fonte.
+    item = dict(i, leitura=prioridade(i))
+    item.pop("destaque", None)
+    nota = DESTAQUES.get(i["id"])
+    if (
+        nota
+        and i["tipo"] == "oficial"
+        and hashlib.sha256(i["resumo"].encode()).hexdigest() == nota["sha256"]
+    ):
+        if "fonte" in nota:
+            url = urlsplit(nota["fonte"])
+            exigir(url.scheme == "https" and url.netloc in ORIGENS[i["origem"]], "Fonte inválida")
+        item["destaque"] = {k: v for k, v in nota.items() if k != "sha256"}
+    return item
+
+
 def pagina_html(dados, publica=False):
-    dados = {**dados, "itens": [dict(i, leitura=prioridade(i)) for i in dados["itens"]]}
+    dados = {**dados, "itens": [para_leitura(i) for i in dados["itens"]]}
     modelo = (BASE / "pagina.html").read_text(encoding="utf-8")
     for campo in ("questoes", "sem_assunto", "inicio", "fim"):
         valor = HISTORICO[campo]
@@ -187,6 +208,8 @@ def pagina_html(dados, publica=False):
         modelo = modelo.replace("{{" + campo + "}}", texto)
     for k, total in HISTORICO["provas"].items():
         modelo = modelo.replace("{{" + k + "}}", str(int(total)))
+    for k, minimo in minimos(HISTORICO["provas"]).items():
+        modelo = modelo.replace("{{min_" + k + "}}", str(minimo))
     for arquivo in ("estilo.css", "pagina.js"):
         texto = (BASE / arquivo).read_text(encoding="utf-8")
         if publica and arquivo == "pagina.js":

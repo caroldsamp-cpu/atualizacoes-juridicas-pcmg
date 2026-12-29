@@ -75,13 +75,27 @@ function body(i) {
   if (i.tipo === "oficial") {
     const text = tag("div", "copy");
     if (i.nota) text.append(tag("h3", "", "Na prática"), tag("p", "", i.nota));
-    text.append(tag("h3", "", "Referência"), tag("p", "", i.contexto));
-    const source = tag("div", "source", i.origem);
+    const destaque = i.destaque;
+    for (const [label,value] of destaque?.detalhes || []) {
+      text.append(tag("h3","",label),tag("p","",value));
+    }
+    const source = tag("div", "source");
+    if (destaque?.fonte) source.append(link(destaque.fonte,"Decisão do STF"));
     const dest = i.origem === "Planalto" ? "Texto da norma" :
       i.fontes[0].url.endsWith(".csv") ? "Temas repetitivos (CSV)" : i.fontes[0].nome;
     source.append(link(i.fontes[0].url, dest));
     for (const extra of i.fontes.slice(1)) source.append(link(extra.url, extra.nome));
-    detail.append(text,source,tag("p","info",(i.nota ? "Resumo oficial e nota editorial" : "Extrato da fonte oficial") + " · Consulta em " + date(i.fontes[0].consulta)));
+    if (text.children.length) detail.append(text);
+    if (destaque) {
+      const original = tag("details","original");
+      const label = i.fontes[0].url.includes("legis.senado.leg.br") ? "Ver ementa do Senado" :
+        i.origem === "Planalto" ? "Ver ementa do Planalto" : i.edicao_stf ? "Ver resumo do STF" : "Ver tese completa";
+      original.append(tag("summary","",label),tag("p","",i.resumo),tag("small","",i.contexto));
+      detail.append(original);
+    } else {
+      detail.append(tag("p","info",i.contexto));
+    }
+    detail.append(source,tag("p","info",(destaque ? "Síntese editorial" : "Extrato oficial") + " · Consulta em " + date(i.fontes[0].consulta)));
     if (i.origem === "Planalto" && /Mensagem de veto\s*$/i.test(i.resumo)) {
       detail.append(tag("p","info","O Planalto também indica mensagem de veto."));
     }
@@ -107,8 +121,8 @@ function card(i) {
   if (i.tipo === "oficial") article.classList.add("oficial");
   const meta = tag("div", "meta");
   const viaSenado = i.origem === "STF" && i.fontes[0].url.startsWith("https://legis.senado.leg.br/");
-  const kind = tag("div", "type", i.origem === "Planalto" ? "Legislação federal" :
-    viaSenado ? "STF · Registro do Senado" : i.origem + " · Jurisprudência");
+  const kind = tag("div", "type", i.destaque?.titulo ? i.origem + " · " + i.titulo :
+    viaSenado ? "STF · Senado" : i.origem);
   const unread = i.item && !seen.has(stamp(i));
   if (unread) {
     const dot = tag("span", "dot");
@@ -121,7 +135,7 @@ function card(i) {
   meta.append(kind, when);
   const heading = tag("h2");
   const norma = i.tipo === "oficial" && i.origem === "Planalto";
-  const toggle = tag("button", "toggle", norma ? i.titulo + " · " + i.topico : i.titulo);
+  const toggle = tag("button", "toggle", i.destaque?.titulo || (norma ? i.titulo + " · " + i.topico : i.titulo));
   const detail = body(i);
   toggle.setAttribute("aria-controls", detail.id);
   toggle.setAttribute("aria-expanded", String(!detail.hidden));
@@ -132,26 +146,31 @@ function card(i) {
     else opened.add(i.id);
   };
   heading.append(toggle);
-  const binding = tag("div", "binding", i.disciplina + " / " + i.topico);
+  const binding = tag("div", "binding", i.disciplina + (norma ? "" : " / " + i.topico));
   if (i.item) {
     const [label, page] = edital.itens[i.item];
-    binding.append(link(edital.url + "#page=" + page, "Edital " + i.item + " · " + label));
+    const editalRef = link(edital.url + "#page=" + page, "Edital " + i.item);
+    editalRef.title = label;
+    binding.append(editalRef);
   }
   const foot = tag("div", "foot");
-  foot.append(tag("span", "", i.referencia));
+  if (i.tipo !== "oficial" || i.edicao_stf) foot.append(tag("span","",i.referencia));
+  else foot.append(binding);
   if (i.item) {
     const button = tag("button", "", unread ? "Marcar como vista" : "Marcar como não vista");
     button.id = "read-" + i.id;
     button.onclick = () => mark([i], unread, button.id);
     foot.append(button);
   }
-  const summary = norma ? i.resumo.replace(/\s+Mensagem de veto\s*$/i,"") : i.resumo;
+  const summary = i.destaque?.texto || (norma ? i.resumo.replace(/\s+Mensagem de veto\s*$/i,"") : i.resumo);
+  if (i.destaque) article.classList.add("curated");
   if (i.leitura) {
     const {nivel, motivo, incidencia, prova} = i.leitura;
-    const rank = tag("div", "rank rank-" + nivel);
-    rank.append(tag("b", "", ["", "Essencial", "Ler em seguida", "Complementar"][nivel]));
+    const rank = tag("details", "history");
+    const badge = document.querySelector("#criteria .rank-" + nivel).cloneNode(true);
+    kind.prepend(badge);
+    rank.append(tag("summary","","Por que esta prioridade?"),tag("p","",motivo));
     if (nivel === 1) article.classList.add("essential");
-    rank.append(tag("span", "", motivo));
     if (incidencia) {
       const counts = tag("span", "counts");
       counts.append(tag("span","","Provas com o tema"));
@@ -163,11 +182,13 @@ function card(i) {
     if (prova?.length) {
       const refs = tag("div","source examples","Tema na PCMG 2025 · Tipo 1");
       for (const q of prova) refs.append(link(q.url, "Q" + q.numero));
-      detail.append(refs);
+      rank.append(refs);
     }
-    article.append(rank);
+    detail.append(rank);
   }
-  article.append(meta, heading, tag("p","summary", summary), binding, detail, foot);
+  article.append(meta, heading, tag("p","summary", summary));
+  if (!binding.parentNode) article.append(binding);
+  article.append(detail, foot);
   return article;
 }
 
