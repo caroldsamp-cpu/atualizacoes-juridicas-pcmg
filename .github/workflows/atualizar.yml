@@ -38,8 +38,25 @@ jobs:
         run: |
           test "$(git -C main ls-files)" = index.html
           echo "origem=$(git -C main rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Preparar leitura do PDF complementar do TJSP
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo timeout 90 apt-get update -qq || echo "Índice do Ubuntu indisponível"
+            sudo timeout 90 apt-get install -y --no-install-recommends poppler-utils ||
+              echo "Leitura do PDF complementar indisponível"
+          fi
       - name: Consultar fontes oficiais
         run: python3 -S atualizacoes/rodar.py
+      - name: Conferir a planilha do STF
+        run: |
+          python3 -IS - <<'PY'
+          import json
+          from pathlib import Path
+          edicao = json.loads(Path("output/monitor-juridico/edicao.json").read_text())
+          planilha = edicao["monitor"]["stf"].get("planilha", {})
+          campos = ("acesso", "consulta", "modificado", "ultima", "linhas", "cartoes")
+          print("STF XLSX", {k: planilha.get(k) for k in campos})
+          PY
       - id: final
         name: Conferir a edição pública
         run: |
