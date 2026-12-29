@@ -18,8 +18,22 @@ const must = byId("must");
 const weight = i => i.leitura?.nivel || 4;
 const opened = new Set();
 const date = iso => iso.split("-").reverse().join("/");
-const shortDate = iso => new Date(iso + "T12:00:00").toLocaleDateString("pt-BR",
-  {day:"numeric",month:"short",year:"numeric"});
+// Só formatar metadados. O extrato oficial e os números de normas ficam intactos.
+function displayDates(text) {
+  return text.replace(/\b(\d{1,2})\s*([./])\s*(\d{1,2})\s*\2\s*(\d{4})\b/g,
+    (match, day, sep, month, year) => {
+      const value = new Date(Date.UTC(+year, +month-1, +day));
+      if (value.getUTCFullYear() !== +year || value.getUTCMonth() !== +month-1 || value.getUTCDate() !== +day) return match;
+      return day.padStart(2,"0") + "/" + month.padStart(2,"0") + "/" + year;
+    });
+}
+function reference(i) {
+  const text = displayDates(i.contexto);
+  if (i.origem !== "Planalto" || i.publicacao !== "DOU") return text;
+  const parts = text.match(/^(.+?),\s*de\s+(\d{2}\/\d{2}\/\d{4})\s+Publicad[ao]\s+no\s+DOU\s+(?:de\s+)?(\d{2}\/\d{2}\/\d{4})\s*[-–—]?\s*(.*)$/i);
+  if (!parts || parts[3] !== date(i.data)) return text;
+  return [parts[2] === parts[3] ? "" : "Data da norma · " + parts[2], parts[4]].filter(Boolean).join(" · ");
+}
 function tag(type, css, text) {
   const el = document.createElement(type);
   if (css) el.className = css;
@@ -74,6 +88,9 @@ function body(i) {
   detail.hidden = !opened.has(i.id);
   if (i.tipo === "oficial") {
     const text = tag("div", "copy");
+    const contexto = reference(i);
+    const tema = i.origem === "STJ" && i.fontes[0].url.endsWith(".csv");
+    if (tema) text.append(tag("h3", "", "Contexto"), tag("p", "", contexto));
     if (i.nota) text.append(tag("h3", "", "Na prática"), tag("p", "", i.nota));
     const destaque = i.destaque;
     for (const [label,value] of destaque?.detalhes || []) {
@@ -90,11 +107,10 @@ function body(i) {
       const original = tag("details","original");
       const label = i.fontes[0].url.includes("legis.senado.leg.br") ? "Ver ementa do Senado" :
         i.origem === "Planalto" ? "Ver ementa do Planalto" : i.edicao_stf ? "Ver resumo do STF" : "Ver tese completa";
-      original.append(tag("summary","",label),tag("p","",i.resumo),tag("small","",i.contexto));
+      original.append(tag("summary","",label),tag("p","",i.resumo));
       detail.append(original);
-    } else {
-      detail.append(tag("p","info",i.contexto));
     }
+    if (!tema && contexto) detail.append(tag("p","info",contexto));
     detail.append(source,tag("p","info",(destaque ? "Síntese editorial" : "Extrato oficial") + " · Consulta em " + date(i.fontes[0].consulta)));
     if (i.origem === "Planalto" && /Mensagem de veto\s*$/i.test(i.resumo)) {
       detail.append(tag("p","info","O Planalto também indica mensagem de veto."));
@@ -112,7 +128,7 @@ function body(i) {
   const sources = tag("div", "source", "Fonte oficial");
   for (const f of i.fontes) sources.append(link(f.url, f.nome));
   detail.append(sources);
-  if (i.datas) detail.append(tag("p", "info", i.datas));
+  if (i.datas) detail.append(tag("p", "info", displayDates(i.datas)));
   return detail;
 }
 function card(i) {
@@ -130,12 +146,12 @@ function card(i) {
     dot.setAttribute("aria-label", "Não vista");
     kind.prepend(dot);
   }
-  const when = tag("time", "", i.publicacao + " · " + shortDate(i.data));
+  const when = tag("time", "", i.publicacao + " · " + date(i.data));
   when.dateTime = i.data;
   meta.append(kind, when);
   const heading = tag("h2");
   const norma = i.tipo === "oficial" && i.origem === "Planalto";
-  const toggle = tag("button", "toggle", i.destaque?.titulo || (norma ? i.titulo + " · " + i.topico : i.titulo));
+  const toggle = tag("button", "toggle", i.destaque?.titulo || i.titulo);
   const detail = body(i);
   toggle.setAttribute("aria-controls", detail.id);
   toggle.setAttribute("aria-expanded", String(!detail.hidden));
@@ -146,7 +162,7 @@ function card(i) {
     else opened.add(i.id);
   };
   heading.append(toggle);
-  const binding = tag("div", "binding", i.disciplina + (norma ? "" : " / " + i.topico));
+  const binding = tag("div", "binding", i.disciplina + " / " + i.topico);
   if (i.item) {
     const [label, page] = edital.itens[i.item];
     const editalRef = link(edital.url + "#page=" + page, "Edital " + i.item);
@@ -155,7 +171,6 @@ function card(i) {
   }
   const foot = tag("div", "foot");
   if (i.tipo !== "oficial" || i.edicao_stf) foot.append(tag("span","",i.referencia));
-  else foot.append(binding);
   if (i.item) {
     const button = tag("button", "", unread ? "Marcar como vista" : "Marcar como não vista");
     button.id = "read-" + i.id;
@@ -186,9 +201,7 @@ function card(i) {
     }
     detail.append(rank);
   }
-  article.append(meta, heading, tag("p","summary", summary));
-  if (!binding.parentNode) article.append(binding);
-  article.append(detail, foot);
+  article.append(meta, heading, tag("p","summary", summary), binding, detail, foot);
   return article;
 }
 
