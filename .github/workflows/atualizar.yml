@@ -1,0 +1,119 @@
+name: Atualizações jurídicas PCMG
+on:
+  schedule:
+    - cron: '37 10 * * 3'
+  workflow_dispatch:
+    inputs:
+      somente_validar:
+        description: Validar sem alterar o site
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: pcmg-pages
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    if: github.repository_id == '1516641164' && github.ref == 'refs/heads/coleta'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      origem: ${{ steps.antes.outputs.origem }}
+      resumo: ${{ steps.final.outputs.resumo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - id: antes
+        name: Conferir a edição anterior
+        run: |
+          test "$(git -C main ls-files)" = index.html
+          echo "origem=$(git -C main rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Consultar fontes oficiais
+        run: python3 -S atualizacoes/rodar.py
+      - id: final
+        name: Conferir a edição pública
+        run: |
+          test ! -L site
+          test "$(find site -mindepth 1 -print)" = site/index.html
+          test -f site/index.html && test ! -L site/index.html
+          grep -Fq '<meta name="edicao-publica" content="pcmg">' site/index.html
+          grep -Fq '<title>Atualizações · Jurídico | Delegado PCMG</title>' site/index.html
+          echo "resumo=$(sha256sum site/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/
+          retention-days: 1
+
+  registrar:
+    needs: coleta
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: ${{ !inputs.somente_validar }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pagina
+      - name: Conferir conteúdo e versão da página
+        env:
+          ORIGEM: ${{ needs.coleta.outputs.origem }}
+          RESUMO: ${{ needs.coleta.outputs.resumo }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$ORIGEM"
+          test "$(git ls-files)" = index.html
+          test -f index.html && test ! -L index.html
+          tar -xOf "$RUNNER_TEMP/pagina/artifact.tar" ./index.html > index.html
+          test "$(sha256sum index.html | cut -d ' ' -f1)" = "$RESUMO"
+      - name: Registrar apenas index.html se mudou
+        if: ${{ !inputs.somente_validar }}
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Atualiza edição pública PCMG" -- index.html
+            git push origin HEAD:refs/heads/main
+          fi
+
+  publicar:
+    if: ${{ !inputs.somente_validar }}
+    needs: [coleta, registrar]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Conferir a edição publicada por HTTPS
+        env:
+          RESUMO: ${{ needs.coleta.outputs.resumo }}
+        run: |
+          url='https://caroldsamp-cpu.github.io/atualizacoes-juridicas-pcmg/'
+          for i in {1..12}; do
+            if curl -fsS --max-time 15 "$url?v=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" -o resposta.html &&
+               test "$(sha256sum resposta.html | cut -d ' ' -f1)" = "$RESUMO"; then
+              echo "Página conferida."
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Atualizações · Jurídico | Delegado PCMG</title>
+<style>{{estilo.css}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 31h30M9 27h22M12 23V13m8 10V13m8 10V13M4 10l16-7 16 7z"/></svg>Jurídico</div>
+    <span class="section">Atualizações</span>
+    <button id="bell" aria-pressed="false" aria-controls="feed"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8M10 20q2 3 4 0M12 2v1"/></svg><span></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro"><h1>Delegado PCMG</h1><a id="edital">Edital 01/2024 ↗</a></div>
+  <details id="monitor" hidden><summary></summary><div></div></details>
+  <div class="filters">
+    <label>Disciplina<select id="disc"></select></label>
+    <label>Tópico<select id="topic"></select></label>
+    <label>Ordenar por<select id="order"><option value="priority">Prioridade PCMG</option><option value="desc">Mais recentes</option><option value="asc">Mais antigas</option></select></label>
+  </div>
+  <div class="line"><button id="must" aria-pressed="false" aria-controls="feed">Só essenciais</button><span role="status" id="count"></span><button id="reset" hidden>Limpar filtros</button><button id="all">Marcar lista como vista</button></div>
+  <details id="criteria"><summary>Como definimos a prioridade?</summary>
+    <p><b>Essencial</b> indica uma lei do edital cobrada em pelo menos duas questões identificadas na <a href="https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-substitutocns101-tipo-1.pdf" target="_blank" rel="noopener noreferrer">prova de 2025 · Tipo 1 ↗</a>. A referência vale para a lei. A mudança específica pode ser posterior à prova.</p>
+    <p><b>Revisão</b> reúne os demais assuntos do edital. <b>Complementar</b> destaca recortes específicos, como normas de outro estado e campanhas de saúde. É uma orientação de estudo baseada em uma prova, sem previsão de cobrança.</p>
+  </details>
+  <small id="storage" hidden>O navegador não permite salvar. As marcações valem só nesta página aberta.</small>
+  <noscript>Ative o JavaScript para ler a seleção e usar os filtros.</noscript>
+  <section aria-label="Atualizações do edital" id="feed"></section>
+  <details id="outside"><summary></summary><div></div></details>
+  <footer id="edition"></footer>
+</main>
+<script type="application/json" id="catalog">{{dados}}</script>
+<script>{{pagina.js}}</script>
+</body>
+</html>

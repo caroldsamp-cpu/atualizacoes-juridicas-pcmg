@@ -1,0 +1,263 @@
+{
+  "edital": {
+    "nome": "Delegado PCMG · Edital 01/2024",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-edital-retificado-1.pdf",
+    "trecho": "6.15 Prova.",
+    "consulta": "2026-12-27",
+    "itens": {
+      "6.5": ["Inquérito policial", 53],
+      "6.10.2": ["Ministério Público", 53],
+      "6.15": [
+        "Prova",
+        54
+      ],
+      "6.22.6": [
+        "Reconhecimento de pessoas e coisas",
+        54
+      ],
+      "6.23.7": [
+        "Lei Maria da Penha",
+        54
+      ],
+      "3.12.1.3.4": [
+        "Arguição por Descumprimento de Preceito Fundamental",
+        52
+      ]
+    }
+  },
+  "itens": [
+    {
+      "id": "resp-2256187",
+      "origem": "STJ",
+      "data": "2026-12-15",
+      "publicacao": "Informativo 914",
+      "disciplina": "Direito Processual Penal",
+      "topico": "Prova testemunhal",
+      "item": "6.15",
+      "referencia": "REsp 2.256.187/SP · Sexta Turma",
+      "titulo": "Testemunho de “ouvir dizer” na pronúncia",
+      "resumo": "Quem ouviu os próprios acusados assumirem as agressões pode relatar essa declaração em juízo. Nesse caso, o relato não é mero “ouvir dizer”.",
+      "contexto": "Em um caso de homicídio, a testemunha chegou depois das agressões. Ao perguntar quem havia agredido a vítima, ouviu os próprios acusados se apresentarem como responsáveis.",
+      "decisao": "Por unanimidade, a Sexta Turma afastou a alegação de que a decisão de levar os acusados ao júri se apoiava apenas em testemunho indireto.",
+      "pratica": "É preciso identificar a origem da informação. A testemunha não viu a agressão, mas presenciou a declaração sobre a autoria.",
+      "tipo": "situacoes",
+      "casoA": "Fonte não identificada",
+      "textoA": "O relato de terceiros desconhecidos, sozinho, é insuficiente para a pronúncia.",
+      "casoB": "Declaração ouvida diretamente",
+      "textoB": "A testemunha relatou o que ouviu dos acusados. Foi esse o caso julgado.",
+      "datas": "Julgamento em 29/10/2026 · DJEN de 05/11/2026",
+      "fontes": [
+        {
+          "nome": "Informativo 914, p. 28",
+          "url": "https://scon.stj.jus.br/SCON/GetPDFINFJ?edicao=0914#page=28",
+          "trecho": "Depoimento de testemunha que presenciou declaração dos acusados.",
+          "consulta": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "lei-15383-24a",
+      "origem": "Planalto",
+      "data": "2026-04-10",
+      "publicacao": "DOU",
+      "disciplina": "Legislação Penal Especial",
+      "topico": "Medidas protetivas",
+      "item": "6.23.7",
+      "referencia": "Lei 15.383/2026 · Art. 24-A, § 4º, da Lei Maria da Penha",
+      "titulo": "Descumprimento da medida protetiva e monitoração eletrônica",
+      "resumo": "O aumento de pena de um terço até a metade depende de como ocorreu o descumprimento da medida protetiva.",
+      "contexto": "O art. 24-A trata do descumprimento de decisão judicial que concede medida protetiva de urgência.",
+      "decisao": "A Lei 15.383/2026 acrescentou uma causa de aumento de pena ao art. 24-A. A regra entrou em vigor na publicação, em 10/04/2026.",
+      "pratica": "Identifique se o descumprimento decorreu de uma das condutas previstas no § 4º. O simples uso de tornozeleira não basta.",
+      "tipo": "situacoes",
+      "casoA": "Área de exclusão",
+      "textoA": "O descumprimento decorre da violação de área de exclusão monitorada eletronicamente.",
+      "casoB": "Dispositivo de monitoração",
+      "textoB": "O descumprimento decorre de remoção, violação ou alteração do dispositivo sem autorização judicial.",
+      "fontes": [
+        {
+          "nome": "Lei 15.383/2026",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15383.htm",
+          "trecho": "A pena será aumentada de 1/3 (um terço) até a metade",
+          "consulta": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "stj-1258",
+      "origem": "STJ",
+      "data": "2025-06-30",
+      "publicacao": "DJEN",
+      "disciplina": "Direito Processual Penal",
+      "topico": "Reconhecimento de pessoas",
+      "item": "6.22.6",
+      "referencia": "Tema 1.258 · REsp 1.987.628/SP · Terceira Seção",
+      "titulo": "Reconhecimento de pessoas na investigação e em juízo",
+      "resumo": "O reconhecimento de um desconhecido pela memória visual do crime exige o rito do art. 226 do CPP.",
+      "contexto": "O STJ examinou se as formalidades do reconhecimento eram obrigatórias e quais seriam os efeitos de uma identificação irregular.",
+      "decisao": "O reconhecimento inválido não sustenta a condenação, a prisão preventiva, o recebimento da denúncia ou a pronúncia. O juiz pode considerar provas independentes do ato viciado.",
+      "pratica": "Distinguir um desconhecido de alguém que o depoente já conhecia é essencial. A mera identificação de pessoa previamente conhecida dispensa o procedimento formal.",
+      "tipo": "entendimento",
+      "datas": "Julgamento em 11/06/2025",
+      "fontes": [
+        {
+          "nome": "Acórdão do STJ",
+          "url": "https://scon.stj.jus.br/SCON/pesquisar.jsp?O=JT&b=ACOR&livre=%28RESP.clas.+e+%40num%3D%221987628%22%29+ou+%28RESP+adj+%221987628%22%29.suce.",
+          "trecho": "As regras postas no art. 226 do CPP são de observância obrigatória tanto em sede inquisitorial quanto em juízo",
+          "consulta": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "lei-14994-24a",
+      "origem": "Planalto",
+      "data": "2024-10-10",
+      "publicacao": "DOU",
+      "disciplina": "Legislação Penal Especial",
+      "topico": "Medidas protetivas",
+      "item": "6.23.7",
+      "referencia": "Lei 14.994/2024 · Art. 24-A da Lei Maria da Penha",
+      "titulo": "Pena por descumprir medida protetiva de urgência",
+      "resumo": "A pena passou a ser de dois a cinco anos de reclusão, além de multa.",
+      "contexto": "O crime consiste em descumprir a decisão judicial que defere medidas protetivas de urgência previstas na Lei Maria da Penha.",
+      "decisao": "O art. 7º da Lei 14.994/2024 alterou a pena do art. 24-A. A mudança entrou em vigor em 10/10/2024.",
+      "pratica": "Além de mudar os limites mínimo e máximo, a lei substituiu a detenção pela reclusão e acrescentou a multa.",
+      "tipo": "mudanca",
+      "antes": "Detenção de 3 meses a 2 anos.",
+      "agora": "Reclusão de 2 a 5 anos e multa.",
+      "dataAnterior": "2018-04-04",
+      "fontes": [
+        {
+          "nome": "Lei 14.994/2024",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm",
+          "trecho": "reclusão, de 2 (dois) a 5 (cinco) anos, e multa.",
+          "consulta": "2026-12-27"
+        },
+        {
+          "nome": "Lei 13.641/2018",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13641.htm",
+          "trecho": "detenção, de 3 (três) meses a 2 (dois) anos.",
+          "consulta": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "adpf-779",
+      "origem": "STF",
+      "data": "2023-10-06",
+      "publicacao": "Acórdão",
+      "disciplina": "Direito Constitucional",
+      "topico": "Controle de constitucionalidade",
+      "item": "3.12.1.3.4",
+      "referencia": "ADPF 779 · Plenário",
+      "titulo": "Inconstitucionalidade da “legítima defesa da honra”",
+      "resumo": "A vedação ao uso dessa tese também alcança a autoridade policial, desde a fase pré-processual.",
+      "contexto": "O STF examinou se a alegação de defesa da honra poderia integrar a legítima defesa prevista no Código Penal.",
+      "decisao": "O Plenário afastou essa interpretação por violar a dignidade humana, a proteção da vida e a igualdade de gênero.",
+      "pratica": "Defesa, acusação, autoridade policial e juízo não podem invocar a tese, ainda que indiretamente. A defesa não pode usá-la para provocar uma nulidade em benefício próprio.",
+      "tipo": "entendimento",
+      "fontes": [
+        {
+          "nome": "Acórdão do STF",
+          "url": "https://jurisprudencia.stf.jus.br/pages/search?base=acordaos&buscaExata=true&classeNumeroIncidente=ADPF+779&isAdvanced=true&page=1&pageSize=10&pesquisa_inteiro_teor=false&plural=true&radicais=false&sinonimo=true&sort=_score&sortBy=desc",
+          "trecho": "a tese da legítima defesa da honra é inconstitucional",
+          "consulta": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "adi-7784",
+      "origem": "STF",
+      "data": "2026-12-01",
+      "publicacao": "Informativo 1239",
+      "disciplina": "Direito Processual Penal",
+      "topico": "Ministério Público",
+      "item": "6.10.2",
+      "referencia": "ADI 7.784/DF · Plenário",
+      "titulo": "Gaeco Nacional e investigação criminal pelo MP",
+      "resumo": "O STF validou a criação do Gaeco Nacional no MPF. A Polícia Federal mantém sua própria cadeia de comando.",
+      "contexto": "A ação questionava se o Conselho Superior do MPF poderia criar, por resolução, um grupo de apoio ao combate ao crime organizado.",
+      "decisao": "O Plenário manteve a Resolução CSMPF 243/2025. A atuação do grupo depende de pedido formal ou concordância expressa do procurador natural.",
+      "pratica": "O MP pode investigar diretamente, observados os limites constitucionais e legais. O controle externo da atividade policial não dá ao MPF poder de comando sobre a PF.",
+      "tipo": "entendimento",
+      "fontes": [{
+        "nome": "Informativo STF 1239, p. 8",
+        "url": "https://www.stf.jus.br/arquivo/cms/informativoSTF/anexo/Informativo_PDF/Informativo_stf_1239.pdf#page=8",
+        "trecho": "não estabelece relação de subordinação hierárquica entre o MPF e os órgãos policiais",
+        "consulta": "2026-12-29"
+      }]
+    },
+    {
+      "id": "adi-4188",
+      "origem": "STF",
+      "data": "2026-11-24",
+      "publicacao": "Informativo 1238",
+      "disciplina": "Direito Processual Penal",
+      "topico": "Inquérito policial",
+      "item": "6.5",
+      "referencia": "ADI 4.188/RJ · Plenário",
+      "titulo": "Sigilo de dados no registro de ocorrência",
+      "resumo": "O STF validou a lei fluminense que separa os dados cadastrais de envolvidos e testemunhas do registro de ocorrência, preservando a possibilidade de acesso por via judicial.",
+      "contexto": "A lei do Rio de Janeiro prevê a guarda de endereço, telefones, identidade e CPF em documento sigiloso separado.",
+      "decisao": "O STF entendeu que o estado podia disciplinar esse procedimento. A medida preserva a defesa, que pode apresentar pedido fundamentado de acesso ao juízo competente.",
+      "pratica": "O julgamento trata da competência estadual para regular o procedimento. A lei examinada vale no Rio de Janeiro e não cria uma regra nacional de preenchimento do boletim.",
+      "tipo": "entendimento",
+      "fontes": [{
+        "nome": "Informativo STF 1238, p. 6",
+        "url": "https://www.stf.jus.br/arquivo/cms/informativoSTF/anexo/Informativo_PDF/Informativo_stf_1238.pdf#page=6",
+        "trecho": "resguardada a possibilidade de requerimento motivado, ao juízo competente, de acesso aos dados",
+        "consulta": "2026-12-29"
+      }]
+    },
+    {
+      "id": "adi-2039",
+      "origem": "STF",
+      "data": "2026-11-16",
+      "publicacao": "Informativo 1237",
+      "disciplina": "Direito Processual Penal",
+      "topico": "Ministério Público",
+      "item": "6.10.2",
+      "referencia": "ADI 2.039/RS · Plenário",
+      "titulo": "Limites da investigação criminal pelo MP",
+      "resumo": "O poder de investigar do Ministério Público não permite assumir a condução de um inquérito policial em andamento.",
+      "contexto": "O STF examinou regras do Rio Grande do Sul sobre a organização e os poderes do Ministério Público estadual.",
+      "decisao": "O Tribunal considerou inconstitucionais a avocação de inquérito em curso e a apuração sumária de crimes sem as formalidades, os prazos e o controle judicial exigidos.",
+      "pratica": "Observe quem conduz a investigação e qual procedimento foi instaurado.",
+      "tipo": "situacoes",
+      "casoA": "Investigação própria do MP",
+      "textoA": "Admitida, desde que respeitados os procedimentos, os prazos e o controle judicial.",
+      "casoB": "Inquérito policial em curso",
+      "textoB": "O MP não pode tomar para si a condução do inquérito.",
+      "fontes": [{
+        "nome": "Informativo STF 1237, p. 7",
+        "url": "https://www.stf.jus.br/arquivo/cms/informativoSTF/anexo/Informativo_PDF/Informativo_stf_1237.pdf#page=7",
+        "trecho": "a avocação de inquérito policial em andamento",
+        "consulta": "2026-12-29"
+      }]
+    },
+    {
+      "id": "stj-1415",
+      "origem": "STJ",
+      "data": "2026-12-15",
+      "publicacao": "Informativo 914",
+      "disciplina": "Direito Tributário",
+      "topico": "Lucro presumido",
+      "item": null,
+      "referencia": "Tema 1.415 · Primeira Seção",
+      "titulo": "IRPJ e CSLL na transmissão de energia elétrica",
+      "resumo": "Sem correspondência direta identificada com o programa de Delegado PCMG de 2024.",
+      "contexto": "A controvérsia envolve o lucro presumido de concessionárias de transmissão de energia.",
+      "decisao": "Os coeficientes da transmissão também se aplicam às obras de infraestrutura acessórias vinculadas à concessão.",
+      "pratica": "O critério considera o vínculo das obras com a atividade principal.",
+      "tipo": "entendimento",
+      "fontes": [
+        {
+          "nome": "Informativo 914, p. 7",
+          "url": "https://scon.stj.jus.br/SCON/GetPDFINFJ?edicao=0914#page=7",
+          "trecho": "Concessionárias de transmissão de energia elétrica.",
+          "consulta": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}
