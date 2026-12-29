@@ -92,6 +92,12 @@ def informativo_stj(html):
             r"(?i)proposta de (?:submissão|afetação)|^Pro(?:RQF|AfR)", proc + " " + assunto
         ):
             destaque = ""
+        base = re.search(
+            r'(?is)>Informações do Inteiro Teor</div>.*?class="divCell '
+            r'clsInformativoTexto(?:Formatado)?">(.*?)</div>',
+            bloco,
+        )
+        paragrafos = re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", base[1]) if base else []
         out["nota-" + chave] = dict(
             titulo=assunto,
             data=dia,
@@ -100,6 +106,7 @@ def informativo_stj(html):
             ramo=ramo,
             edicao="Informativo " + m[1],
             tipo="destaque",
+            fundamento="\n".join(limpar(p) for p in paragrafos) if destaque else "",
             url="https://scon.stj.jus.br/jurisprudencia/externo/informativo/?livre=%40CNOT%3D"
             + chave,
         )

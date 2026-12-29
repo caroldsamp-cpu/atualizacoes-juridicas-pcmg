@@ -9,6 +9,10 @@
         "Não recepção do art. 181 e, por arrastamento, do art. 182. Os efeitos são prospectivos (ex nunc), desde o julgamento."
       ],
       [
+        "Fundamento",
+        "O STF considerou as duas regras incompatíveis com a dignidade humana e o dever constitucional de coibir a violência no âmbito da família (art. 226, § 8º)."
+      ],
+      [
         "Ressalva",
         "O STF resguardou as ações penais com trânsito em julgado e as ações em curso propostas com base no art. 183, I, do CP em conjunto com os arts. 5º e 7º da Lei Maria da Penha."
       ]
@@ -27,27 +31,229 @@
       [
         "Distinção",
         "O STJ distingue graduar a redução de afastar o redutor. Usar os mesmos elementos como indício de dedicação criminosa ou vínculo com organização para afastá-lo não configura, por si só, dupla valoração."
+      ],
+      [
+        "Recurso",
+        "Se a defesa obtiver o reconhecimento do redutor em recurso, o tribunal deve, se possível, deslocar a valoração da primeira para a terceira fase. Segundo o STJ, isso não agrava indevidamente a situação do réu."
+      ],
+      [
+        "Exceção",
+        "Quantidade tão expressiva que seja incompatível com tráfico eventual ou de pequeno porte pode, sozinha, afastar a minorante. Fora dessa hipótese, são necessários outros elementos concretos, como logística sofisticada ou estrutura complexa de armazenamento."
       ]
     ]
   },
   "oficial-1ab1690cde4697d34994": {
     "sha256": "3c216dbd626e12b763a1f07f5eecb41dee1dffa62b0bbe7a7e790651f32b3d42",
-    "texto": "Na parte sobre segurança pública, a emenda altera o art. 144 e acrescenta os arts. 144-A e 144-B à Constituição."
+    "texto": "A Constituição passa a prever polícias municipais, amplia a atuação da PRF e estabelece competências comuns aos órgãos de segurança pública.",
+    "corpo": "8bd86ee00ab01d5a2ede6d966364a7a41cb429b9fd60cca506e8d7d2430ad539",
+    "anterior": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+    "comparar": [
+      [
+        "Art. 144 · Policiamento federal",
+        "A PRF patrulhava as rodovias federais. O texto atribuía as ferrovias à Polícia Ferroviária Federal.",
+        "A PRF faz policiamento ostensivo em rodovias, ferrovias e hidrovias federais, ressalvadas as competências das Forças Armadas. Foram revogados o inciso III e o § 3º."
+      ]
+    ],
+    "detalhes": [
+      [
+        "Municípios",
+        "Criar polícia municipal é facultativo. Exige capacidade financeira, formação, pactuação e, se houver guarda, cumprimento da legislação pertinente. Há acreditação periódica e proibição de atribuições sobrepostas. O MP exerce controle externo sobre guardas e polícias municipais (§§ 8º-A e 8º-B)."
+      ],
+      [
+        "Flagrante",
+        "O § 15 prevê que todos os órgãos conduzam o preso em flagrante ou por mandado à autoridade de polícia judiciária competente. Em infrações de menor potencial ofensivo, o registro pode seguir ao Judiciário por sistema eletrônico integrado, preservados o flagrante e a apuração cabível."
+      ],
+      [
+        "Art. 144-A",
+        "O Sistema Único de Segurança Pública articula os órgãos em forças-tarefa, compartilhamento de informações e intercâmbio de provas. O § 3º prevê requisitos especiais de ingresso, como pesquisa social e exame psicológico, na forma da lei."
+      ],
+      [
+        "Art. 144-B",
+        "No Sistema de Políticas Penais, a polícia penal atua, entre outras tarefas, na transferência de presos, no regime disciplinar e na aplicação de sanções administrativas."
+      ],
+      [
+        "Vigência",
+        "03/12/2026. A destinação de recursos do art. 140 do ADCT é gradual, de 2027 a 2029."
+      ]
+    ]
   },
   "oficial-3f0a271f04a3886e1215": {
     "sha256": "5b44aec332869dabf2e80e7aa4e87f9514a07520f212ba9638fb08ccbb9df49d",
-    "texto": "A lei autoriza uma campanha de primeiros socorros e altera o ECA para prever ações educativas de prevenção de acidentes na primeira infância."
+    "texto": "A lei autoriza uma campanha de primeiros socorros e altera o ECA para prever ações educativas de prevenção de acidentes na primeira infância.",
+    "corpo": "f8834e80318cdab743946202dbfe9b713657679fa1830a0583c050b9e749deff",
+    "detalhes": [
+      [
+        "Art. 10-A",
+        "O novo artigo do ECA obriga os estabelecimentos de saúde que prestam assistência pré-natal ou ao parto a orientar gestantes e acompanhantes sobre prevenção de acidentes na primeira infância."
+      ],
+      [
+        "Campanha",
+        "A lei autoriza criar a campanha Recrutando Anjos. O art. 2º atribui ao poder público a promoção de campanhas sobre prevenção de obstruções das vias aéreas e primeiros socorros."
+      ],
+      [
+        "Cartazes",
+        "Restaurantes, bares, lanchonetes e similares devem afixar cartazes visíveis com as manobras de desobstrução, na forma do regulamento."
+      ],
+      [
+        "Vigência",
+        "Após 180 dias da publicação oficial de 30/11/2026 (art. 5º)."
+      ]
+    ]
   },
   "inf-stf-c4144db33b7727be3904": {
     "sha256": "0250546394129527d7ceb256d5a02dbbd42039a60ac04b90664f0b353c18ef58",
-    "texto": "O art. 319 do Código Penal também se aplica a magistrados e membros do Ministério Público. A independência funcional não exclui a responsabilidade por prevaricação."
+    "texto": "O art. 319 do Código Penal também se aplica a magistrados e membros do Ministério Público. A independência funcional não exclui a responsabilidade por prevaricação.",
+    "detalhes": [
+      [
+        "Alcance",
+        "Na ADPF 881, o STF reconheceu a recepção do art. 319 do Código Penal pela Constituição de 1988. As prerrogativas do cargo não dispensam o exame dos elementos do crime."
+      ]
+    ]
   },
   "inf-stf-b02b5fcd57202f8cb6a9": {
     "sha256": "482aea8168e3581516970745466e21c1e658a895cac3cb6623f0d80b78c3a5f8",
-    "texto": "O STF considerou constitucional exigir dos guardas municipais requisitos específicos para o porte de arma, distintos dos aplicáveis às polícias e às Forças Armadas."
+    "texto": "O STF considerou constitucional exigir dos guardas municipais requisitos específicos para o porte de arma, distintos dos aplicáveis às polícias e às Forças Armadas.",
+    "detalhes": [
+      [
+        "Fundamento",
+        "Na ADI 7.717, o STF considerou proporcionais as condições do art. 6º, §§ 3º e 4º, do Estatuto do Desarmamento. A diferença em relação às Forças Armadas e às polícias não foi considerada arbitrária."
+      ]
+    ]
   },
   "inf-stf-896e98ac3d6ee879bff2": {
     "sha256": "c929107c18c1dc591f6cc329bd6868ce601069c1074153533b26092657cdb845",
-    "texto": "Permanece o dever de ressarcir o erário. As condenações por improbidade culposa com trânsito em julgado até 25/10/2021 mantêm todos os efeitos, inclusive as sanções."
+    "texto": "Permanece o dever de ressarcir o erário. As condenações por improbidade culposa com trânsito em julgado até 25/10/2021 mantêm todos os efeitos, inclusive as sanções.",
+    "detalhes": [
+      [
+        "Efeitos",
+        "A inconstitucionalidade da modalidade culposa no Tema 309 preserva o dever de ressarcimento qualquer que seja a data da condenação. Para a execução integral das sanções, confira a data do trânsito em julgado."
+      ]
+    ]
+  },
+  "oficial-63b4d62e2f07e9654fa1": {
+    "sha256": "c859f2a8fc80672ba32d923264470b3960cf996191a9c4d30540d2996bee002b",
+    "corpo": "a7058b44acd6f7a00187c535f2a6a092a705e868f7289a01406e411687edac76",
+    "texto": "A Lei de Crimes Ambientais ganhou um tipo próprio para o tráfico de animais. Até o transporte gratuito sem a autorização exigida pode configurar o crime.",
+    "anterior": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+    "comparar": [
+      [
+        "Art. 29 · Caça e outras condutas ilegais",
+        "Detenção de 6 meses a 1 ano e multa.",
+        "Reclusão de 2 a 5 anos e multa."
+      ],
+      [
+        "Art. 29-A · Tráfico",
+        "O art. 29, § 1º, III, já punia condutas como vender ou transportar animais silvestres irregularmente.",
+        "Tipo autônomo. Reclusão de 2 a 5 anos e multa. Nas hipóteses do § 2º, de 3 a 8 anos e multa."
+      ],
+      [
+        "Art. 30 · Exportação ilegal de peles e couros em bruto de anfíbios e répteis",
+        "Reclusão de 1 a 3 anos e multa.",
+        "Reclusão de 2 a 5 anos e multa."
+      ]
+    ],
+    "detalhes": [
+      [
+        "Condutas",
+        "O art. 29-A abrange, entre outras condutas, anunciar venda, adquirir, guardar e transportar sem permissão, licença ou autorização exigida ou em desacordo com ela. Inclui fauna exótica ou silvestre, ovos, larvas e produtos derivados."
+      ],
+      [
+        "Qualificadoras",
+        "A finalidade de lucro, o tráfico entre estados ou entre estado e DF e a morte do animal são três das dez hipóteses do § 2º. O tipo básico dispensa lucro."
+      ],
+      [
+        "Revogações",
+        "Caíram o art. 29, § 1º, III, o § 2º e o art. 31. O antigo § 2º permitia ao juiz deixar de aplicar a pena, conforme as circunstâncias, na guarda doméstica de espécie silvestre não ameaçada de extinção."
+      ],
+      [
+        "Maus-tratos",
+        "Art. 32, §§ 1º-D e 1º-E. Para silvestres nativos ou em rota migratória, reclusão de 2 a 5 anos e multa. Para equídeos, a mesma pena mais proibição da guarda."
+      ],
+      [
+        "Exceção",
+        "Os arts. 29 e 29-A excluem o manejo e o controle legais da fauna exótica invasora nociva. O art. 32, § 3º, veda maus-tratos."
+      ],
+      [
+        "Vetos",
+        "Ficaram de fora as exclusões genéricas para práticas culturais no art. 29-A e para procedimentos regulamentados pela autoridade agropecuária no art. 32."
+      ],
+      [
+        "Vigência",
+        "16/12/2026, na publicação. A edição extra do mesmo dia trouxe a republicação."
+      ]
+    ],
+    "veto": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/msg/vep/vep-973-26.htm"
+  },
+  "oficial-18a5d09a14a38ae895f0": {
+    "sha256": "2ab9848753abced05665d406aec8d11eef40982d3bd05f5841876cbadc3cf979",
+    "corpo": "48790cdc6dcc0d7524352d742f9acca9d959a0378ca32536b3c902b854b60d2b",
+    "texto": "O prazo para a vítima pedir reparação civil por crime contra a dignidade sexual sofrido na infância ou adolescência é de 20 anos a partir dos 18 anos.",
+    "anterior": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+    "comparar": [
+      [
+        "Art. 206 do Código Civil",
+        "O § 3º, V, previa a regra geral de 3 anos para reparação civil. Não havia neste artigo o prazo especial do § 6º.",
+        "O novo § 6º prevê 20 anos para essa hipótese específica. A regra geral permanece."
+      ]
+    ],
+    "detalhes": [
+      [
+        "Alcance",
+        "A regra abrange crimes previstos no Código Penal, no ECA ou em legislação especial. Trata da pretensão civil da vítima. A lei não altera o prazo da prescrição penal."
+      ],
+      [
+        "Termo inicial",
+        "A contagem começa no aniversário de 18 anos da vítima, mesmo que o crime tenha ocorrido antes."
+      ],
+      [
+        "Vigência",
+        "10/12/2026, na publicação."
+      ]
+    ]
+  },
+  "oficial-35610b39568e5e7c3b5b": {
+    "sha256": "f4b0bd5795566cf2cd65a4a31cd852f8e7eab61d57f96cf24b7f99660c08170f",
+    "corpo": "7fb251273c44883a51389ad30016767711cf8c03b963bce66da9e063ddebbdcd",
+    "texto": "O ECA explicita a educação básica obrigatória e gratuita dos 4 aos 17 anos e amplia o alcance da comunicação ao Conselho Tutelar.",
+    "anterior": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",
+    "comparar": [
+      [
+        "ECA · Art. 54, I e II",
+        "O inciso I mencionava o ensino fundamental. O II previa extensão progressiva da obrigatoriedade e gratuidade ao ensino médio.",
+        "O inciso I abrange a educação básica dos 4 aos 17 anos. A oferta gratuita alcança também quem não teve acesso na idade própria. O inciso II foi revogado."
+      ]
+    ],
+    "detalhes": [
+      [
+        "Art. 54",
+        "Material didático, transporte, alimentação e assistência à saúde alcançam todas as etapas da educação básica. O poder público deve recensear os alunos de 4 a 17 anos e acompanhar a frequência com os responsáveis."
+      ],
+      [
+        "Arts. 56 e 57",
+        "Dirigentes de estabelecimentos de educação básica comunicam ao Conselho Tutelar os casos previstos no art. 56. O art. 57 estimula novas propostas de inclusão de crianças e adolescentes excluídos dessa etapa obrigatória."
+      ],
+      [
+        "Vigência",
+        "27/11/2026, na publicação."
+      ]
+    ]
+  },
+  "oficial-193597a7bf507e26fc37": {
+    "sha256": "12246cea2611b3eadcc23d7af385797e9d2133c5061d59ab11120493607cb7d1",
+    "texto": "Em crime tributário, o sequestro de bens do Decreto-Lei 3.240/1941 dispensa prova concreta do risco de dilapidação patrimonial.",
+    "detalhes": [
+      [
+        "Contexto",
+        "O tribunal de origem havia negado a medida porque a Fazenda podia cobrar o crédito e faltava demonstração de risco concreto de dissipação dos bens."
+      ],
+      [
+        "O que exige",
+        "O art. 3º exige indícios veementes de responsabilidade e indicação dos bens a sequestrar."
+      ],
+      [
+        "Na prática",
+        "A cobrança fiscal e a cautelar penal têm funções distintas. O pedido de sequestro não depende de demonstrar que a cobrança tributária será insuficiente."
+      ]
+    ]
   }
 }

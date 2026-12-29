@@ -68,6 +68,16 @@ h2{font:normal clamp(22px,3.3vw,27px)/1.2 Georgia,serif;letter-spacing:-.35px;ma
 .copy h3{font-size:14px;color:var(--gold);font-weight:600}
 .copy p,.compare p{font-size:14.5px}
 .compare{margin-top:18px}
+.study{margin:0 0 20px}
+.study h4{font-size:14px;font-weight:600;margin:12px 0 5px}
+.study .pair>div{padding:10px 13px}
+.legal{margin-top:10px;font-size:14px;overflow-wrap:anywhere}
+.legal summary{color:#245570;cursor:pointer;padding:5px 0;font-size:13px}
+.article-text{padding:3px 0 3px 14px;border-left:2px solid var(--line)}
+.legal p{margin:6px 0 10px}
+.legal .notable{padding-left:10px;border-left:2px solid var(--gold)}
+.detail .copy{grid-template-columns:minmax(0,125px) minmax(0,1fr);overflow-wrap:anywhere}
+@media(max-width:640px){.detail .copy{grid-template-columns:1fr}}
 .compare h3{margin-bottom:8px}
 .pair{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;background:#f3f5f6;overflow:hidden}
 .pair>div{padding:14px 18px}

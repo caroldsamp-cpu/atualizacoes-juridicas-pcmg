@@ -6,6 +6,7 @@ from urllib.error import HTTPError
 
 import controle_stf as stf
 import entrada_stf
+import estudo
 import gerar
 import planilha_stf as xlsx
 import repercussao
@@ -91,7 +92,8 @@ def transicao(nome, anterior, registros, origem, quando):
                 fila.pop("pendente-" + codigo, None)
                 antes.pop("pendente-" + codigo, None)
         else:
-            digest = hash_obj(reg)
+            # O fundamento suplementar não altera a identidade de uma nota antiga do STJ.
+            digest = hash_obj({k: v for k, v in reg.items() if k != "fundamento"})
         hashes[chave] = digest
         if antes.get(chave) == digest:
             if (
@@ -146,6 +148,10 @@ def transicao(nome, anterior, registros, origem, quando):
                 url=origem["url"],
                 consulta=quando,
             )
+    for chave, item in publicado.items():
+        fundamento = registros.get(chave, {}).get("fundamento")
+        if fundamento and len(fundamento) <= 24000:
+            publicado[chave] = dict(item, fundamento=fundamento)
     return dict(
         assinaturas=hashes,
         fila=fila,
@@ -305,6 +311,10 @@ def executar(
     edicao = dict(
         fichas=fichas, vinculos=vinculos, monitor=dict(hora=rodada, fontes=resumo, stf=cobertura)
     )
+    if not (rever_stf or receber or planilha or complemento):
+        pendentes = estudo.completar(fichas, rede, rodada[:10])
+        if pendentes:
+            fila["Planalto · Íntegras"] = pendentes
     dados = gerar.combinar(selecao, edicao)
     gerar.validar(dados)
     gravar(pasta / "estado.json", estado)

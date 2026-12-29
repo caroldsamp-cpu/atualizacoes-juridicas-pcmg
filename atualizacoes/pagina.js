@@ -82,6 +82,41 @@ function comparison(i) {
   area.append(columns);
   return area;
 }
+function timeline(rows) {
+  const section = tag("section","compare mudanca study");
+  section.append(tag("h3","","Antes × Agora"));
+  for (const [title, before, after] of rows) {
+    const pair = tag("div","pair");
+    for (const [label, value] of [["Antes",before],["Agora",after]]) {
+      const side = tag("div");
+      side.append(tag("b","",label),tag("p","",value));
+      pair.append(side);
+    }
+    section.append(tag("h4","",title), pair);
+  }
+  return section;
+}
+
+function provisions(lines, expanded) {
+  const box = tag("details","legal");
+  box.open = expanded;
+  box.append(tag("summary","","Dispositivos da norma"));
+  let target = box;
+  for (const line of lines) {
+    const article = line.match(/^([“"]?)(Art\.\s*\d+(?:\.\d{3})*(?:-[A-Z])?)/);
+    if (article) {
+      target = tag("details","article-text");
+      const label = article[2] + (article[1] ? " · Nova redação" : "");
+      target.append(tag("summary","",label));
+      box.append(target);
+    }
+    const p = tag("p","",line);
+    if (/\b(ressalva\w*|exceto|salvo|pena|revog\w*|vetado|prazo|entra em vigor)\b/i.test(line)) p.className="notable";
+    target.append(p);
+  }
+  return box;
+}
+
 function body(i) {
   const detail = tag("div", "detail");
   detail.id = "body-" + i.id;
@@ -89,30 +124,51 @@ function body(i) {
   if (i.tipo === "oficial") {
     const text = tag("div", "copy");
     const contexto = reference(i);
-    const tema = i.origem === "STJ" && i.fontes[0].url.endsWith(".csv");
+    const tema = i.fontes[0].url.endsWith(".csv") || i.referencia.startsWith("Tese oficial");
     if (tema) text.append(tag("h3", "", "Contexto"), tag("p", "", contexto));
     if (i.nota) text.append(tag("h3", "", "Na prática"), tag("p", "", i.nota));
     const destaque = i.destaque;
+    const norma = i.norma;
+    const auto = destaque?.automatico;
+    if (destaque?.comparar) detail.append(timeline(destaque.comparar));
+    else if (norma?.pares) detail.append(timeline(norma.pares));
     for (const [label,value] of destaque?.detalhes || []) {
       text.append(tag("h3","",label),tag("p","",value));
+    }
+    if (i.origem === "Planalto" && !destaque) {
+      text.append(tag("h3","","Em conferência"),tag("p","","Só a ementa foi confirmada. Consulte o texto da norma para conferir os dispositivos e a vigência."));
     }
     const source = tag("div", "source");
     if (destaque?.fonte) source.append(link(destaque.fonte,"Decisão do STF"));
     const dest = i.origem === "Planalto" ? "Texto da norma" :
       i.fontes[0].url.endsWith(".csv") ? "Temas repetitivos (CSV)" : i.fontes[0].nome;
     source.append(link(i.fontes[0].url, dest));
+    if (destaque?.anterior) source.append(link(destaque.anterior,"Redações anteriores"));
+    else if (norma?.pares) {
+      for (const url of new Set(norma.pares.map(p=>p[3]))) source.append(link(url,"Redações anteriores"));
+    }
+    const veto = destaque?.veto || norma?.veto;
+    if (veto) source.append(link(veto,"Mensagem de veto"));
     for (const extra of i.fontes.slice(1)) source.append(link(extra.url, extra.nome));
     if (text.children.length) detail.append(text);
+    if (norma) detail.append(provisions(norma.linhas,Boolean(auto)));
+    if (i.fundamento) {
+      const more = tag("details","legal");
+      more.append(tag("summary","","Fundamentos do STJ"));
+      for (const p of i.fundamento.split("\n")) more.append(tag("p","",p));
+      detail.append(more);
+    }
     if (destaque) {
       const original = tag("details","original");
       const label = i.fontes[0].url.includes("legis.senado.leg.br") ? "Ver ementa do Senado" :
-        i.origem === "Planalto" ? "Ver ementa do Planalto" : i.edicao_stf ? "Ver resumo do STF" : "Ver tese completa";
+        i.origem === "Planalto" ? "Ver ementa do Planalto" : i.edicao_stf ? "Ver resumo do STF" :
+        i.origem === "STJ" && !tema ? "Ver destaque do STJ" : "Ver tese completa";
       original.append(tag("summary","",label),tag("p","",i.resumo));
       detail.append(original);
     }
     if (!tema && contexto) detail.append(tag("p","info",contexto));
-    detail.append(source,tag("p","info",(destaque ? "Síntese editorial" : "Extrato oficial") + " · Consulta em " + date(i.fontes[0].consulta)));
-    if (i.origem === "Planalto" && /Mensagem de veto\s*$/i.test(i.resumo)) {
+    detail.append(source,tag("p","info",(auto ? "Leitura automática da fonte" : destaque ? "Síntese editorial" : "Extrato oficial") + " · Consulta em " + date(norma?.consulta || i.fontes[0].consulta)));
+    if (!veto && i.origem === "Planalto" && /Mensagem de veto\s*$/i.test(i.resumo)) {
       detail.append(tag("p","info","O Planalto também indica mensagem de veto."));
     }
     return detail;
@@ -346,5 +402,4 @@ if (boletim) {
 }
 byId("edition").textContent = (monitor || boletim ? "Seleção editorial e extratos oficiais" : "Seleção manual") +
   " · Marcações apenas neste navegador.";
-opened.add([...linked].sort((a,b) => weight(a)-weight(b) || b.data.localeCompare(a.data))[0]?.id);
 render();

@@ -182,20 +182,176 @@ def prioridade(i):
     )
 
 
+def fonte_planalto(url):
+    exigir(
+        isinstance(url, str) and url.startswith("https://www.planalto.gov.br/ccivil_03/"),
+        "Fonte complementar inválida",
+    )
+    exigir(not urlsplit(url).query and not urlsplit(url).fragment, "Endereço inesperado")
+
+
+def validar_norma(i):
+    norma = i["norma"]
+    exigir(i["origem"] == "Planalto" and i["tipo"] == "oficial", "Origem incompatível")
+    exigir(
+        {"consulta", "linhas"} <= norma.keys() <= {"linhas", "consulta", "veto", "pares"},
+        "Campos da norma inválidos",
+    )
+    exigir(
+        date.fromisoformat(i["data"]) <= date.fromisoformat(norma["consulta"]) <= date.today(),
+        "Data da íntegra inválida",
+    )
+    linhas = norma["linhas"]
+    exigir(
+        isinstance(linhas, list) and linhas and all(isinstance(x, str) and x for x in linhas),
+        "Texto da norma ausente",
+    )
+    if "veto" in norma:
+        fonte_planalto(norma["veto"])
+        exigir("/msg/vep/" in norma["veto"].lower(), "Mensagem de veto inválida")
+    for rotulo, anterior, nova, base in norma.get("pares", []):
+        fonte_planalto(base)
+        exigir(
+            all(isinstance(t, str) and t for t in (rotulo, anterior, nova)) and anterior != nova,
+            "Comparação inválida",
+        )
+    return hashlib.sha256("\n".join(linhas).encode()).hexdigest()
+
+
+def guia_norma(norma):
+    """As referências são extraídas na ordem do texto e sem completar lacunas."""
+    blocos = []
+    for linha in norma["linhas"]:
+        m = re.match(r'^[“"]?Art\.\s*(\d+(?:\.\d{3})*(?:-[A-Z])?)', linha)
+        if m:
+            blocos.append(["Art. " + m[1], []])
+        if blocos:
+            blocos[-1][1].append(linha)
+    if not blocos:
+        return []
+    notas = []
+    for artigo, linhas in blocos:
+        corpo = " ".join(linhas)
+        if re.search(r"\bentra(?:rá)? em vigor\b", corpo, re.I):
+            nome = "Vigência"
+        elif re.match(r"Art\.\s*\d+[º.°]?\s+Revoga", corpo):
+            nome = "Revogação"
+        elif re.search(r"^Art\..*(passa[m]? a vigorar|seguinte redação).*:\s*$", corpo, re.I):
+            continue
+        else:
+            nome = artigo
+        if len(corpo) > 590 or re.search(r"\.{4}", corpo):
+            # Não exibir excertos que dependem de um inciso ausente como regra completa.
+            for pos, linha in enumerate(linhas):
+                if re.match(r"^Pena\s*[-–]", linha, re.I):
+                    anterior = next((x for x in reversed(linhas[:pos]) if x.startswith("§")), "")
+                    paragrafo = re.match(r"§\s*\d+[º°]?(?:-[A-Z])?", anterior)
+                    alcance = artigo + (", " + paragrafo[0] if paragrafo else "")
+                    notas.append([alcance, linha])
+                elif (
+                    len(linha) <= 500
+                    and re.match(r"^(?:§|Parágrafo único)", linha)
+                    and not re.search(r"\.{3}|[:;]$", linha)
+                ):
+                    notas.append([artigo, linha])
+            alvos = []
+            for rotulo, padrao in (
+                ("pena", r"\bpenas?\b"),
+                ("prazo", r"\bprazo|dias\b"),
+                ("ressalva", r"\bsalvo|exceto|não se aplica|ressalvad"),
+                ("revogação", r"\brevogad"),
+                ("veto", r"\bvetado"),
+            ):
+                if re.search(padrao, corpo, re.I):
+                    alvos.append(rotulo)
+            if alvos and not any(t.startswith(artigo + ",") or t == artigo for t, _ in notas):
+                notas.append([artigo, "Conferir no texto abaixo — " + ", ".join(alvos) + "."])
+        else:
+            notas.append([nome, corpo])
+    return notas
+
+
+def guia_julgado(i):
+    # Conservar todas as partes de uma tese, inclusive qualificações ao final da frase.
+    texto = i["resumo"]
+    partes = re.split(
+        r"(?<=[.;])\s+(?=\d{1,2}[.)] [A-ZÀ-Ú])|(?<=[a-zà-ú)]\.)\s+"
+        r"(?=(?:O |A |Os |As |Não |É |Também |Somente |Ressalv|Quanto |Salvo |Caso |"
+        r"Ainda |Fica|Para |Nas? |Nos? |Em |Se |Admite|Considera|Assim |Exige))",
+        texto,
+    )
+    if len(partes) == 1:
+        return [["Entendimento", texto]]
+    notas = []
+    for parte in partes:
+        if re.search(r"\b(efeitos|modula[çr]|trânsito em julgado|ex nunc)", parte, re.I):
+            nome = "Efeitos"
+        elif re.search(r"\b(ressalv|exceto|salvo|desde que|somente|não se aplica)", parte, re.I):
+            nome = "Limites"
+        else:
+            nome = "Entendimento" if not notas else "Decisão"
+        notas.append([nome, parte])
+    return notas
+
+
+def guia_automatico(i):
+    if i.get("origem") == "Planalto":
+        if not i.get("norma"):
+            return None
+        notas = guia_norma(i["norma"])
+        texto = re.sub(r"\s+Mensagem de veto\s*$", "", i["resumo"])
+    else:
+        notas = guia_julgado(i)
+        texto = i["resumo"]
+        if i.get("fundamento"):
+            # Abrir com fundamentos identificados pelo próprio STJ, sem cortar ressalvas.
+            for paragrafo in i["fundamento"].splitlines():
+                if (
+                    60 <= len(paragrafo) <= 680
+                    and paragrafo not in texto
+                    and re.search(
+                        r"^A controvérsia|^No caso|^Na hipótese|^Assim,|^Portanto,|^Dessa forma,",
+                        paragrafo,
+                    )
+                ):
+                    notas.append(["Fundamento", paragrafo])
+                    if sum(t == "Fundamento" for t, _ in notas) == 2:
+                        break
+        if len(notas) == 1 and not (i.get("nota") or i["referencia"].startswith("Tese oficial")):
+            notas.append(
+                [
+                    "Em conferência",
+                    "A aplicação ao caso ainda precisa de conferência.",
+                ]
+            )
+    return dict(texto=texto, detalhes=notas, automatico=True)
+
+
 def para_leitura(i):
     # Descartar a síntese da edição herdada. A versão atual precisa coincidir com a fonte.
     item = dict(i, leitura=prioridade(i))
     item.pop("destaque", None)
+    digest = validar_norma(i) if "norma" in i else None
     nota = DESTAQUES.get(i["id"])
     if (
         nota
         and i["tipo"] == "oficial"
+        and digest == nota.get("corpo")
         and hashlib.sha256(i["resumo"].encode()).hexdigest() == nota["sha256"]
     ):
+        if "comparar" in nota:
+            fonte_planalto(nota["anterior"])
+            exigir(nota["anterior"] != i["fontes"][0]["url"], "Falta a redação anterior")
+        if "veto" in nota:
+            fonte_planalto(nota["veto"])
         if "fonte" in nota:
             url = urlsplit(nota["fonte"])
             exigir(url.scheme == "https" and url.netloc in ORIGENS[i["origem"]], "Fonte inválida")
-        item["destaque"] = {k: v for k, v in nota.items() if k != "sha256"}
+        item["destaque"] = {k: v for k, v in nota.items() if k not in {"sha256", "corpo"}}
+    elif i["tipo"] == "oficial" and i.get("origem"):
+        guia = guia_automatico(i)
+        if guia:
+            item["destaque"] = guia
     return item
 
 
@@ -245,13 +401,16 @@ def html_publico(dados):
     itens = []
     permitidos = (
         CAMPOS + " tipo item publicacao decisao pratica datas nota antes agora "
-        "casoA casoB textoA textoB edicao_stf"
+        "casoA casoB textoA textoB edicao_stf fundamento"
     ).split()
     for i in dados["itens"]:
         item = {k: i[k] for k in permitidos if k in i}
         exigir(
             all(isinstance(v, str | int) or v is None for v in item.values()), "Campo inesperado"
         )
+        if "norma" in i:
+            validar_norma(i)
+            item["norma"] = i["norma"]
         item["fontes"] = [{k: f[k] for k in ("nome", "url", "consulta")} for f in i["fontes"]]
         if i["item"]:
             rotulo, pagina = edital["itens"][i["item"]]
