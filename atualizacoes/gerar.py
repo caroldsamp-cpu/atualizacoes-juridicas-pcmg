@@ -118,38 +118,75 @@ def combinar(dados, coleta):
 # Questões válidas do caderno tipo 1 de Delegado PCMG, aplicado em 26/01/2025.
 # Recorrência da lei, não do dispositivo nem do julgamento do cartão.
 PROVA = "https://conhecimento.fgv.br/sites/default/files/concursos/delegado-de-policia-substitutocns101-tipo-1.pdf"
-LEIS_PCMG = {
-    "6.23.7": ("Lei Maria da Penha", [(43, 13), (58, 16)]),
-    "6.23.8": ("Lei de Drogas", [(42, 12), (60, 17)]),
-    "5.25": ("Lei de Crimes Ambientais", [(45, 13), (59, 17)]),
+EXEMPLOS_PCMG = {
+    "Lei Maria da Penha": [(43, 13), (58, 16)],
+    "Lei de Drogas": [(42, 12), (60, 17)],
+    "Crimes ambientais": [(45, 13), (59, 17)],
+    "Inquérito policial": [(46, 13)],
 }
+HISTORICO = json.loads((BASE / "incidencia.json").read_text(encoding="utf-8"))
+POR_ITEM = {
+    "6.23.7": "Lei Maria da Penha",
+    "6.23.8": "Lei de Drogas",
+    "6.23.3": "Lei 8.137/1990",
+    "6.22.6": "Reconhecimento de pessoas e coisas",
+    "4.6": "Prescrição e decadência",
+    "3.12.1.3.4": "ADPF",
+}
+
+
+def recorrente(casos, provas):
+    """Cortes editoriais de presença, sem somar grupos que se sobrepõem."""
+    exigir(
+        all(0 <= casos[k] <= provas[k] and provas[k] > 0 for k in ("geral", "fgv", "pcmg")),
+        "Contagem de provas inválida",
+    )
+    return 3 * casos["geral"] >= provas["geral"] and any(
+        2 * casos[k] >= provas[k] for k in ("pcmg", "fgv")
+    )
 
 
 def prioridade(i):
     numero = i["item"]
     if not numero:
         return None
-    # O item genérico 5.25 abrange várias leis. Exigir também o tópico exato.
-    if numero in LEIS_PCMG and (numero != "5.25" or i["topico"] == "Crimes ambientais"):
-        lei, questoes = LEIS_PCMG[numero]
-        return dict(
-            nivel=1,
-            motivo=lei,
-            prova=[dict(numero=q, url=f"{PROVA}#page={p}") for q, p in questoes],
-        )
+    # O item 5.25 abrange várias leis e não determina uma série por si só.
+    tema = POR_ITEM.get(numero, i.get("topico"))
+    resumo = i.get("resumo", "")
+    if i.get("id") == "adi-2039" and "inquérito policial" in resumo:
+        tema = "Inquérito policial"
+    if i.get("id") == "adpf-779":
+        tema = "Legítima defesa"
+    if i.get("id") == "stf-44460132" and "181" in resumo and "182" in resumo:
+        tema = "Crimes patrimoniais · arts. 181 a 183"
     if numero == "6.23.17" and i["origem"] == "Planalto":
         if "Obstrução de Vias Aéreas por Corpo Estranho" in i["resumo"]:
             return dict(nivel=3, motivo="ECA · Campanha de primeiros socorros")
         if "obrigatoriedade à educação básica" in i["resumo"]:
             return dict(nivel=3, motivo="ECA · Educação básica")
-    if i["id"] == "adi-4188" and "lei fluminense" in i["resumo"]:
+    if i.get("id") == "adi-4188" and "lei fluminense" in resumo:
         return dict(nivel=3, motivo="A decisão examina uma lei do Rio de Janeiro.")
-    return dict(nivel=2, motivo=f"Programa de Delegado PCMG · Item {numero}")
+    casos = HISTORICO["temas"].get(tema)
+    if not casos:
+        return dict(nivel=2, motivo="Sem contagem específica para este tópico")
+    provas = HISTORICO["provas"]
+    return dict(
+        nivel=1 if recorrente(casos, provas) else 2,
+        motivo=tema,
+        incidencia={k: f"{casos[k]}/{provas[k]}" for k in ("pcmg", "fgv", "geral")},
+        prova=[dict(numero=q, url=f"{PROVA}#page={p}") for q, p in EXEMPLOS_PCMG.get(tema, [])],
+    )
 
 
 def pagina_html(dados, publica=False):
     dados = {**dados, "itens": [dict(i, leitura=prioridade(i)) for i in dados["itens"]]}
     modelo = (BASE / "pagina.html").read_text(encoding="utf-8")
+    for campo in ("questoes", "sem_assunto", "inicio", "fim"):
+        valor = HISTORICO[campo]
+        texto = f"{valor:,}".replace(",", ".") if campo == "questoes" else str(int(valor))
+        modelo = modelo.replace("{{" + campo + "}}", texto)
+    for k, total in HISTORICO["provas"].items():
+        modelo = modelo.replace("{{" + k + "}}", str(int(total)))
     for arquivo in ("estilo.css", "pagina.js"):
         texto = (BASE / arquivo).read_text(encoding="utf-8")
         if publica and arquivo == "pagina.js":

@@ -147,15 +147,24 @@ function card(i) {
   }
   const summary = norma ? i.resumo.replace(/\s+Mensagem de veto\s*$/i,"") : i.resumo;
   if (i.leitura) {
-    const {nivel, motivo, prova} = i.leitura;
+    const {nivel, motivo, incidencia, prova} = i.leitura;
     const rank = tag("div", "rank rank-" + nivel);
-    rank.append(tag("b", "", ["", "Essencial", "Revisão", "Complementar"][nivel]));
-    if (nivel === 1) {
-      article.classList.add("essential");
-      rank.append(tag("span", "", motivo + " · PCMG 2025"));
-      for (const q of prova) rank.append(link(q.url, "Q" + q.numero));
-    } else if (nivel === 3) rank.append(tag("span", "", motivo));
-    else rank.append(tag("span", "", "Item " + i.item + " do edital"));
+    rank.append(tag("b", "", ["", "Essencial", "Ler em seguida", "Complementar"][nivel]));
+    if (nivel === 1) article.classList.add("essential");
+    rank.append(tag("span", "", motivo));
+    if (incidencia) {
+      const counts = tag("span", "counts");
+      counts.append(tag("span","","Provas com o tema"));
+      for (const [key,label] of [["pcmg","PCMG"],["fgv","FGV"],["geral","Geral"]]) {
+        counts.append(tag("span","",label + " " + incidencia[key]));
+      }
+      rank.append(counts);
+    }
+    if (prova?.length) {
+      const refs = tag("div","source examples","Tema na PCMG 2025 · Tipo 1");
+      for (const q of prova) refs.append(link(q.url, "Q" + q.numero));
+      detail.append(refs);
+    }
     article.append(rank);
   }
   article.append(meta, heading, tag("p","summary", summary), binding, detail, foot);

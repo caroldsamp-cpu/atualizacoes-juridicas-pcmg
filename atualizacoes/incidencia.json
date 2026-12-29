@@ -1,0 +1,153 @@
+{
+  "inicio": 2010,
+  "fim": 2026,
+  "questoes": 5678,
+  "sem_assunto": 133,
+  "provas": {
+    "pcmg": 4,
+    "fgv": 7,
+    "geral": 66
+  },
+  "temas": {
+    "ADPF": {
+      "pcmg": 0,
+      "fgv": 3,
+      "geral": 9
+    },
+    "Abuso de autoridade": {
+      "pcmg": 0,
+      "fgv": 0,
+      "geral": 10
+    },
+    "Busca e apreensão": {
+      "pcmg": 0,
+      "fgv": 1,
+      "geral": 11
+    },
+    "Crimes ambientais": {
+      "pcmg": 2,
+      "fgv": 3,
+      "geral": 30
+    },
+    "Crimes hediondos": {
+      "pcmg": 0,
+      "fgv": 2,
+      "geral": 13
+    },
+    "Crimes patrimoniais · arts. 181 a 183": {
+      "pcmg": 0,
+      "fgv": 1,
+      "geral": 6
+    },
+    "Código de Trânsito Brasileiro": {
+      "pcmg": 1,
+      "fgv": 4,
+      "geral": 21
+    },
+    "Estatuto da Criança e do Adolescente": {
+      "pcmg": 0,
+      "fgv": 3,
+      "geral": 23
+    },
+    "Estatuto do Desarmamento": {
+      "pcmg": 0,
+      "fgv": 2,
+      "geral": 20
+    },
+    "Execução penal": {
+      "pcmg": 1,
+      "fgv": 3,
+      "geral": 13
+    },
+    "Improbidade administrativa": {
+      "pcmg": 0,
+      "fgv": 4,
+      "geral": 23
+    },
+    "Inquérito policial": {
+      "pcmg": 4,
+      "fgv": 6,
+      "geral": 51
+    },
+    "Lavagem de dinheiro": {
+      "pcmg": 2,
+      "fgv": 1,
+      "geral": 19
+    },
+    "Legítima defesa": {
+      "pcmg": 1,
+      "fgv": 1,
+      "geral": 8
+    },
+    "Lei 8.137/1990": {
+      "pcmg": 0,
+      "fgv": 2,
+      "geral": 15
+    },
+    "Lei Maria da Penha": {
+      "pcmg": 2,
+      "fgv": 5,
+      "geral": 30
+    },
+    "Lei de Drogas": {
+      "pcmg": 1,
+      "fgv": 6,
+      "geral": 44
+    },
+    "Liberdade provisória": {
+      "pcmg": 3,
+      "fgv": 2,
+      "geral": 22
+    },
+    "Ministério Público": {
+      "pcmg": 1,
+      "fgv": 1,
+      "geral": 9
+    },
+    "Nulidades": {
+      "pcmg": 0,
+      "fgv": 0,
+      "geral": 10
+    },
+    "Organizações criminosas": {
+      "pcmg": 2,
+      "fgv": 5,
+      "geral": 26
+    },
+    "Prescrição e decadência": {
+      "pcmg": 1,
+      "fgv": 1,
+      "geral": 14
+    },
+    "Prisão em flagrante": {
+      "pcmg": 0,
+      "fgv": 3,
+      "geral": 21
+    },
+    "Prisão preventiva": {
+      "pcmg": 1,
+      "fgv": 2,
+      "geral": 12
+    },
+    "Prisão temporária": {
+      "pcmg": 1,
+      "fgv": 6,
+      "geral": 15
+    },
+    "Prova testemunhal": {
+      "pcmg": 0,
+      "fgv": 1,
+      "geral": 6
+    },
+    "Reconhecimento de pessoas e coisas": {
+      "pcmg": 0,
+      "fgv": 1,
+      "geral": 5
+    },
+    "Segurança pública": {
+      "pcmg": 0,
+      "fgv": 3,
+      "geral": 27
+    }
+  }
+}
